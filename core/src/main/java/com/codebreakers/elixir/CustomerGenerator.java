@@ -1,4 +1,4 @@
-package com.codebreakers.elixir;
+package com.codebreakers.elixir.model;
 
 import com.codebreakers.elixir.model.CustomerGenerator.1;
 import java.util.ArrayList;

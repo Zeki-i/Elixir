@@ -1,4 +1,4 @@
-package com.codebreakers.elixir;
+package com.codebreakers.elixir.model;
 
 import java.util.EnumMap;
 import java.util.Map;
