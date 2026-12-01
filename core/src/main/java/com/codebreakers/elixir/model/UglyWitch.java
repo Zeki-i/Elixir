@@ -15,5 +15,4 @@ public class UglyWitch extends Customer {
     public String getDialogue() {
         return "Make me beautiful! I will pay well for a Beauty Potion.";
     }
-    }
-
+}
