@@ -5,7 +5,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Scaling;
 import com.codebreakers.elixir.model.Customer;
@@ -61,7 +60,5 @@ public class CustomerCard extends Table {
         inner.add(info).expand().fillX();
         add(inner).expand().fill();
 
-        // Kartin uzerine gelince musterinin konusmasi gorunur.
-        addListener(new TextTooltip("\"" + customer.getDialogue() + "\"", assets.getSkin()));
     }
 }

@@ -50,7 +50,7 @@ public class Assets {
         "lock", "chest", "diamond", "animal_attack",
         "lore_aethelgard", "lore_stone", "gameover",
         "menu_bg", "menu_title", "coin", "backpack", "trees",
-        "flask", "bottle", "moon", "cauldron", "paw", "info", "gem"
+        "flask", "bottle", "moon", "cauldron", "paw", "info", "gem", "tap", "return", "calendar", "save", "menu"
     };
 
     private HashMap<String, Texture> textures = new HashMap<>();
@@ -84,6 +84,11 @@ public class Assets {
     private Texture glowTexture;
     private Texture diamondLineTexture;
     private Texture brushTexture;
+    // Tur sonu penceresi (Animal Attack / Out of Energy)
+    private Texture frameOrangeTexture;
+    private Texture frameNavyTexture;
+    private Texture frameCreamTexture;
+    private Texture itemCircleTexture;
     private Skin skin;
 
     public BitmapFont smallFont;
@@ -96,6 +101,8 @@ public class Assets {
     public BitmapFont numberFont;
     public BitmapFont headlineFont;
     public BitmapFont antonFont;
+    public BitmapFont pauseTitleFont;
+    public BitmapFont pauseButtonFont;
 
     public void load() {
         for (String name : IMAGE_NAMES) {
@@ -155,6 +162,10 @@ public class Assets {
         glowTexture = loadLinear("ui/glow.png");
         diamondLineTexture = loadLinear("ui/diamond_line.png");
         brushTexture = loadLinear("ui/brush.png");
+        frameOrangeTexture = loadLinear("ui/frame_orange.png");
+        frameNavyTexture = loadLinear("ui/frame_navy.png");
+        frameCreamTexture = loadLinear("ui/frame_cream.png");
+        itemCircleTexture = loadLinear("ui/item_circle.png");
 
         createFonts();
         createSkin();
@@ -206,6 +217,11 @@ public class Assets {
         // Orman panellerinin basliklari (ENERGY, TODAY'S FINDINGS)
         param.size = 20;
         serifFont = serif.generateFont(param);
+        // Pause menusu: PAUSED basligi ve buton yazilari
+        param.size = 40;
+        pauseTitleFont = serif.generateFont(param);
+        param.size = 26;
+        pauseButtonFont = serif.generateFont(param);
         param.size = 60;
         param.borderWidth = 2;
         param.borderColor = Color.valueOf("5a2d0c");
@@ -240,6 +256,13 @@ public class Assets {
         skin.add("brownText", new Label.LabelStyle(normalFont, Color.valueOf("4a3d30")));
         skin.add("brownMuted", new Label.LabelStyle(normalFont, Color.valueOf("6b5d48")));
         skin.add("headline", new Label.LabelStyle(headlineFont, Color.valueOf("f6f1e7")));
+        skin.add("antonLarge", new Label.LabelStyle(menuFont, Color.valueOf("f6f1e7")));
+        skin.add("pauseTitle", new Label.LabelStyle(pauseTitleFont, Color.valueOf("15110d")));
+        skin.add("tripTitle", new Label.LabelStyle(headlineFont, Color.valueOf("ecdcb8")));
+        skin.add("antonDark", new Label.LabelStyle(antonFont, Color.valueOf("15110d")));
+        skin.add("lostLabel", new Label.LabelStyle(menuFont, Color.valueOf("e03a2a")));
+        skin.add("addedLabel", new Label.LabelStyle(menuFont, Color.valueOf("5cbf6a")));
+        skin.add("countDark", new Label.LabelStyle(normalFont, Color.valueOf("15110d")));
         skin.add("antonText", new Label.LabelStyle(antonFont, Color.valueOf("f6f1e7")));
         skin.add("creamDim", new Label.LabelStyle(smallFont, Color.valueOf("b8ab92")));
 
@@ -255,6 +278,9 @@ public class Assets {
         skin.add("sell", makeSellStyle());
         skin.add("forest", makeForestStyle());
         skin.add("outlineGold", makeOutlineStyle());
+        TextButton.TextButtonStyle pausePill = makePillStyle(Color.valueOf("fbe18a"));
+        pausePill.font = pauseButtonFont;
+        skin.add("pausePill", pausePill);
         skin.add("stoneNo", makeStoneNoStyle());
         skin.add("stoneBuy", makeStoneBuyStyle());
 
@@ -479,6 +505,26 @@ public class Assets {
         return diamondLineTexture;
     }
 
+    // Sari cerceveli kart; renk: "orange", "navy" ya da "cream" (renkler resmin icinde)
+    public Drawable yellowFrame(String color) {
+        Texture texture = frameCreamTexture;
+        if ("orange".equals(color)) {
+            texture = frameOrangeTexture;
+        } else if ("navy".equals(color)) {
+            texture = frameNavyTexture;
+        }
+        NinePatchDrawable drawable = new NinePatchDrawable(new NinePatch(texture, 18, 18, 18, 18));
+        drawable.setLeftWidth(16f);
+        drawable.setRightWidth(16f);
+        drawable.setTopHeight(12f);
+        drawable.setBottomHeight(12f);
+        return drawable;
+    }
+
+    public Texture getItemCircle() {
+        return itemCircleTexture;
+    }
+
     public Texture getBrushTexture() {
         return brushTexture;
     }
@@ -540,6 +586,10 @@ public class Assets {
         glowTexture.dispose();
         diamondLineTexture.dispose();
         brushTexture.dispose();
+        frameOrangeTexture.dispose();
+        frameNavyTexture.dispose();
+        frameCreamTexture.dispose();
+        itemCircleTexture.dispose();
         smallFont.dispose();
         normalFont.dispose();
         boldFont.dispose();
@@ -550,6 +600,8 @@ public class Assets {
         numberFont.dispose();
         headlineFont.dispose();
         antonFont.dispose();
+        pauseTitleFont.dispose();
+        pauseButtonFont.dispose();
         skin.dispose();
     }
 }
