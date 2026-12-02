@@ -36,11 +36,6 @@ public class AlchemyShopScreen extends BaseScreen {
         refresh();
     }
 
-    @Override
-    protected String getMusicFile() {
-        return MusicPlayer.SHOP;
-    }
-
     private void buildLayout() {
         Table root = new Table();
         root.setFillParent(true);

@@ -14,13 +14,11 @@ import com.codebreakers.elixir.view.EndGameScreen;
 import com.codebreakers.elixir.view.ForestScreen;
 import com.codebreakers.elixir.view.LoreScreen;
 import com.codebreakers.elixir.view.MainMenuScreen;
-import com.codebreakers.elixir.view.MusicPlayer;
 
 public class ElixirGame extends Game {
     private Assets assets;
     private SaveManager saveManager;
     private GameSession session;
-    private MusicPlayer musicPlayer;
 
     private MenuController menuController;
     private ShopController shopController;
@@ -31,7 +29,6 @@ public class ElixirGame extends Game {
         assets = new Assets();
         assets.load();
         saveManager = new SaveManager();
-        musicPlayer = new MusicPlayer();
 
         menuController = new MenuController(this);
         shopController = new ShopController(this);
@@ -77,10 +74,6 @@ public class ElixirGame extends Game {
         return assets;
     }
 
-    public MusicPlayer getMusicPlayer() {
-        return musicPlayer;
-    }
-
     public SaveManager getSaveManager() {
         return saveManager;
     }
@@ -110,7 +103,6 @@ public class ElixirGame extends Game {
         if (getScreen() != null) {
             getScreen().dispose();
         }
-        musicPlayer.dispose();
         assets.dispose();
     }
 }

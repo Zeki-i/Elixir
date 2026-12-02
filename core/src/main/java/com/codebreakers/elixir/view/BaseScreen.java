@@ -24,12 +24,8 @@ public abstract class BaseScreen extends ScreenAdapter {
     @Override
     public void show() {
         Gdx.input.setInputProcessor(stage);
-        game.getMusicPlayer().play(getMusicFile());
     }
 
-    protected String getMusicFile() {
-        return MusicPlayer.MENU;
-    }
 
     @Override
     public void render(float delta) {

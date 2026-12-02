@@ -78,24 +78,6 @@ public class TopBar extends Table {
         return button;
     }
 
-    public static TextButton createMusicButton(final ElixirGame game) {
-        final TextButton musicButton = new TextButton(musicText(game), game.getAssets().getSkin());
-        musicButton.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                game.getMusicPlayer().toggle();
-                musicButton.setText(musicText(game));
-            }
-        });
-        return musicButton;
-    }
-
-    private static String musicText(ElixirGame game) {
-        if (game.getMusicPlayer().isEnabled()) {
-            return "Music: On";
-        }
-        return "Music: Off";
-    }
 
     public void refresh() {
         GameSession session = game.getSession();

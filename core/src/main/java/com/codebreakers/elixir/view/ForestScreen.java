@@ -48,11 +48,6 @@ public class ForestScreen extends BaseScreen {
         }
     }
 
-    @Override
-    protected String getMusicFile() {
-        return MusicPlayer.FOREST;
-    }
-
     private void buildLayout() {
         Table root = new Table();
         root.setFillParent(true);

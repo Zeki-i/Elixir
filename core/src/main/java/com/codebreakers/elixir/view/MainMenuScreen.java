@@ -91,7 +91,6 @@ public class MainMenuScreen extends BaseScreen {
         Table corner = new Table();
         corner.setFillParent(true);
         corner.bottom().right().pad(16f);
-        corner.add(TopBar.createMusicButton(game)).width(140f).height(40f);
         stage.addActor(corner);
     }
 }
