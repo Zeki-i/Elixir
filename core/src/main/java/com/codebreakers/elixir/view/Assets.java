@@ -50,7 +50,7 @@ public class Assets {
         "lock", "chest", "diamond", "animal_attack",
         "lore_aethelgard", "lore_stone", "gameover",
         "menu_bg", "menu_title", "coin", "backpack", "trees",
-        "flask", "bottle", "moon", "cauldron", "paw", "info", "gem", "tap", "return", "calendar", "save", "menu"
+        "flask", "bottle", "moon", "cauldron", "paw", "info", "gem", "tap", "return", "calendar", "save", "menu", "next_arrow"
     };
 
     private HashMap<String, Texture> textures = new HashMap<>();
@@ -89,6 +89,7 @@ public class Assets {
     private Texture frameNavyTexture;
     private Texture frameCreamTexture;
     private Texture itemCircleTexture;
+    private Texture dashTexture;
     private Skin skin;
 
     public BitmapFont smallFont;
@@ -103,6 +104,10 @@ public class Assets {
     public BitmapFont antonFont;
     public BitmapFont pauseTitleFont;
     public BitmapFont pauseButtonFont;
+    public BitmapFont readingFont;
+    public BitmapFont loreFont;
+    public BitmapFont loreTitleFont;
+    public BitmapFont loreHeaderFont;
 
     public void load() {
         for (String name : IMAGE_NAMES) {
@@ -166,6 +171,7 @@ public class Assets {
         frameNavyTexture = loadLinear("ui/frame_navy.png");
         frameCreamTexture = loadLinear("ui/frame_cream.png");
         itemCircleTexture = loadLinear("ui/item_circle.png");
+        dashTexture = new Texture(Gdx.files.internal("ui/dash_v.png"));
 
         createFonts();
         createSkin();
@@ -191,6 +197,15 @@ public class Assets {
         smallFont = regular.generateFont(param);
         param.size = 17;
         normalFont = regular.generateFont(param);
+        // Tutorial metni icin biraz daha buyuk duz yazi
+        param.size = 20;
+        readingFont = regular.generateFont(param);
+        // Lore: renk isaretli ([#renk]...[]) govde metni ve buyuk sayfa basligi
+        param.size = 19;
+        loreFont = regular.generateFont(param);
+        loreFont.getData().markupEnabled = true;
+        param.size = 38;
+        loreTitleFont = regular.generateFont(param);
         regular.dispose();
 
         FreeTypeFontGenerator bold = new FreeTypeFontGenerator(Gdx.files.internal("fonts/DejaVuSans-Bold.ttf"));
@@ -222,6 +237,8 @@ public class Assets {
         pauseTitleFont = serif.generateFont(param);
         param.size = 26;
         pauseButtonFont = serif.generateFont(param);
+        param.size = 56;
+        loreHeaderFont = serif.generateFont(param);
         param.size = 60;
         param.borderWidth = 2;
         param.borderColor = Color.valueOf("5a2d0c");
@@ -258,6 +275,12 @@ public class Assets {
         skin.add("headline", new Label.LabelStyle(headlineFont, Color.valueOf("f6f1e7")));
         skin.add("antonLarge", new Label.LabelStyle(menuFont, Color.valueOf("f6f1e7")));
         skin.add("pauseTitle", new Label.LabelStyle(pauseTitleFont, Color.valueOf("15110d")));
+        skin.add("readingDark", new Label.LabelStyle(readingFont, Color.valueOf("15110d")));
+        skin.add("loreHeader", new Label.LabelStyle(loreHeaderFont, Color.valueOf("f2c94c")));
+        skin.add("loreBigTitle", new Label.LabelStyle(loreTitleFont, Color.valueOf("4a3a1a")));
+        skin.add("loreBody", new Label.LabelStyle(loreFont, Color.valueOf("2a2016")));
+        skin.add("loreCaption", new Label.LabelStyle(boldFont, Color.valueOf("5a4520")));
+        skin.add("pauseSub", new Label.LabelStyle(pauseButtonFont, Color.valueOf("15110d")));
         skin.add("tripTitle", new Label.LabelStyle(headlineFont, Color.valueOf("ecdcb8")));
         skin.add("antonDark", new Label.LabelStyle(antonFont, Color.valueOf("15110d")));
         skin.add("lostLabel", new Label.LabelStyle(menuFont, Color.valueOf("e03a2a")));
@@ -521,6 +544,10 @@ public class Assets {
         return drawable;
     }
 
+    public Texture getDashTexture() {
+        return dashTexture;
+    }
+
     public Texture getItemCircle() {
         return itemCircleTexture;
     }
@@ -590,6 +617,7 @@ public class Assets {
         frameNavyTexture.dispose();
         frameCreamTexture.dispose();
         itemCircleTexture.dispose();
+        dashTexture.dispose();
         smallFont.dispose();
         normalFont.dispose();
         boldFont.dispose();
@@ -602,6 +630,10 @@ public class Assets {
         antonFont.dispose();
         pauseTitleFont.dispose();
         pauseButtonFont.dispose();
+        readingFont.dispose();
+        loreFont.dispose();
+        loreTitleFont.dispose();
+        loreHeaderFont.dispose();
         skin.dispose();
     }
 }
