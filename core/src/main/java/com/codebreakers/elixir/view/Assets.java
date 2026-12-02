@@ -35,7 +35,6 @@ public class Assets {
     public static final Color TEXT = Color.valueOf("f2e9ff");
     public static final Color DIM = Color.valueOf("8f84a8");
 
-    // Dukkan musteri alani renkleri
     public static final Color BROWN = Color.valueOf("3b2b23");
     public static final Color BEIGE = Color.valueOf("c8b892");
     public static final Color CARD = Color.valueOf("d8c8a2");
@@ -72,7 +71,6 @@ public class Assets {
     private NinePatch chipPatch;
     private Texture outlineTexture;
     private NinePatch outlinePatch;
-    // Orman ekrani
     private Texture panelGoldTexture;
     private NinePatch panelGoldPatch;
     private Texture cardGoldTexture;
@@ -84,7 +82,6 @@ public class Assets {
     private Texture glowTexture;
     private Texture diamondLineTexture;
     private Texture brushTexture;
-    // Tur sonu penceresi (Animal Attack / Out of Energy)
     private Texture frameOrangeTexture;
     private Texture frameNavyTexture;
     private Texture frameCreamTexture;
@@ -122,12 +119,10 @@ public class Assets {
 
         whiteTexture = new Texture(Gdx.files.internal("ui/white.png"));
 
-        // Ana menudeki hap seklindeki butonlarin zemini (beyaz ic, siyah cerceve).
         pillTexture = new Texture(Gdx.files.internal("ui/pill.png"));
         pillTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         pillPatch = new NinePatch(pillTexture, 30, 30, 29, 29);
 
-        // Musteri kartinin icindeki cercevesiz hap ve iksir istegi balonu.
         pillFillTexture = new Texture(Gdx.files.internal("ui/pill_fill.png"));
         pillFillTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         pillFillPatch = new NinePatch(pillFillTexture, 30, 30, 29, 29);
@@ -135,7 +130,6 @@ public class Assets {
         bubbleTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         bubblePatch = new NinePatch(bubbleTexture, 24, 16, 15, 15);
 
-        // Cerceveli kucuk butonlar (Sell): acik hali ve kapali hali icin iki ayri zemin.
         buttonTexture = new Texture(Gdx.files.internal("ui/button.png"));
         buttonTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         buttonPatch = new NinePatch(buttonTexture, 12, 12, 12, 12);
@@ -143,11 +137,9 @@ public class Assets {
         buttonDarkTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         buttonDarkPatch = new NinePatch(buttonDarkTexture, 12, 12, 12, 12);
 
-        // Malzeme ikonlarinin arkasindaki daire (beyaz ic, gri cerceve).
         circleTexture = new Texture(Gdx.files.internal("ui/circle.png"));
         circleTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
 
-        // Tarif malzemesi "chip"i (hap) ve ici bos cerceveli buton zemini (Brew, End day).
         chipTexture = new Texture(Gdx.files.internal("ui/chip.png"));
         chipTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         chipPatch = new NinePatch(chipTexture, 16, 16, 15, 15);
@@ -155,7 +147,6 @@ public class Assets {
         outlineTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         outlinePatch = new NinePatch(outlineTexture, 12, 12, 12, 12);
 
-        // Orman ekrani: renkleri resmin icinde olan cerceveler (boyanmadan kullanilir)
         panelGoldTexture = loadLinear("ui/panel_gold.png");
         panelGoldPatch = new NinePatch(panelGoldTexture, 17, 17, 17, 17);
         cardGoldTexture = loadLinear("ui/card_gold.png");
@@ -184,7 +175,6 @@ public class Assets {
     }
 
     private void createFonts() {
-        // Fonta eklenen ekstra karakterler: eksi, uzun tire, carpi, orta nokta, madde imi
         String extraChars = FreeTypeFontGenerator.DEFAULT_CHARS + "\u2212\u2013\u00d7\u00b7\u2022";
 
         FreeTypeFontGenerator regular = new FreeTypeFontGenerator(Gdx.files.internal("fonts/DejaVuSans.ttf"));
@@ -197,10 +187,8 @@ public class Assets {
         smallFont = regular.generateFont(param);
         param.size = 17;
         normalFont = regular.generateFont(param);
-        // Tutorial metni icin biraz daha buyuk duz yazi
         param.size = 20;
         readingFont = regular.generateFont(param);
-        // Lore: renk isaretli ([#renk]...[]) govde metni ve buyuk sayfa basligi
         param.size = 19;
         loreFont = regular.generateFont(param);
         loreFont.getData().markupEnabled = true;
@@ -217,11 +205,9 @@ public class Assets {
         numberFont = bold.generateFont(param);
         bold.dispose();
 
-        // Ana menu butonlari icin dar ve kalin font.
         FreeTypeFontGenerator menu = new FreeTypeFontGenerator(Gdx.files.internal("fonts/Anton-Regular.ttf"));
         param.size = 26;
         menuFont = menu.generateFont(param);
-        // Game Over basligi ve metni
         param.size = 64;
         headlineFont = menu.generateFont(param);
         param.size = 22;
@@ -229,10 +215,8 @@ public class Assets {
         menu.dispose();
 
         FreeTypeFontGenerator serif = new FreeTypeFontGenerator(Gdx.files.internal("fonts/DejaVuSerif-Bold.ttf"));
-        // Orman panellerinin basliklari (ENERGY, TODAY'S FINDINGS)
         param.size = 20;
         serifFont = serif.generateFont(param);
-        // Pause menusu: PAUSED basligi ve buton yazilari
         param.size = 40;
         pauseTitleFont = serif.generateFont(param);
         param.size = 26;
@@ -267,7 +251,6 @@ public class Assets {
         skin.add("redSmall", new Label.LabelStyle(smallFont, Color.valueOf("f08a70")));
         skin.add("goldSerif", new Label.LabelStyle(serifFont, Color.valueOf("c8a060")));
         skin.add("blueBig", new Label.LabelStyle(numberFont, Color.valueOf("5ab8e8")));
-        // Aether Tower penceresi (krem zemin) ve Game Over ekrani
         skin.add("brownSerif", new Label.LabelStyle(serifFont, Color.valueOf("1e1610")));
         skin.add("brownNumber", new Label.LabelStyle(numberFont, Color.valueOf("1e1610")));
         skin.add("brownText", new Label.LabelStyle(normalFont, Color.valueOf("4a3d30")));
@@ -328,7 +311,6 @@ public class Assets {
         return style;
     }
 
-    // Ana menu butonu: renkli hap, siyah cerceve, siyah yazi.
     private TextButton.TextButtonStyle makePillStyle(Color color) {
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
         style.up = pill(color);
@@ -341,8 +323,6 @@ public class Assets {
         return style;
     }
 
-    // Musteri kartindaki Sell butonu: yesil zemin, koyu yesil cerceve ve yazi.
-    // Stok yoksa koyu lacivert zemin, daha acik cerceve, gri yazi.
     private TextButton.TextButtonStyle makeSellStyle() {
         Color green = Color.valueOf("6fbb72");
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
@@ -356,7 +336,6 @@ public class Assets {
         return style;
     }
 
-    // Go to forest butonu: altin sarisi zemin, kahverengi yazi; gidilemiyorsa kararir.
     private TextButton.TextButtonStyle makeForestStyle() {
         Color gold = Color.valueOf("d8b25a");
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
@@ -370,7 +349,6 @@ public class Assets {
         return style;
     }
 
-    // Ici bos, altin cerceveli buton (Brew, End day); kapaliyken gri cerceve.
     private TextButton.TextButtonStyle makeOutlineStyle() {
         Color gold = Color.valueOf("d8b25a");
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
@@ -384,7 +362,6 @@ public class Assets {
         return style;
     }
 
-    // Aether Tower penceresi: "Not yet" (krem ic, kahverengi-altin cerceve)
     private TextButton.TextButtonStyle makeStoneNoStyle() {
         Color border = Color.valueOf("a88d55");
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
@@ -396,7 +373,6 @@ public class Assets {
         return style;
     }
 
-    // Aether Tower penceresi: "Buy the stone" (altin zemin, koyu cerceve)
     private TextButton.TextButtonStyle makeStoneBuyStyle() {
         Color gold = Color.valueOf("c9a75a");
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
@@ -430,7 +406,6 @@ public class Assets {
         return new TextureRegionDrawable(new TextureRegion(circleTexture)).tint(color);
     }
 
-    // Beyaz ic + gri cerceve: renge boyaninca cerceve icten koyu olur.
     public Drawable framed(Color color) {
         NinePatchDrawable drawable = new NinePatchDrawable(buttonPatch);
         drawable.setLeftWidth(8f);
@@ -440,7 +415,6 @@ public class Assets {
         return drawable.tint(color);
     }
 
-    // Gri ic + beyaz cerceve: renge boyaninca cerceve icten acik olur.
     public Drawable framedDark(Color color) {
         NinePatchDrawable drawable = new NinePatchDrawable(buttonDarkPatch);
         drawable.setLeftWidth(8f);
@@ -486,7 +460,6 @@ public class Assets {
         return drawable.tint(color);
     }
 
-    // Altin cerceveli koyu panel (orman ekrani)
     public Drawable goldFrame() {
         NinePatchDrawable drawable = new NinePatchDrawable(panelGoldPatch);
         drawable.setLeftWidth(14f);
@@ -496,7 +469,6 @@ public class Assets {
         return drawable;
     }
 
-    // Su anki layer'in karti: kalin altin cerceve
     public Drawable goldCard() {
         NinePatchDrawable drawable = new NinePatchDrawable(cardGoldPatch);
         drawable.setLeftWidth(8f);
@@ -506,7 +478,6 @@ public class Assets {
         return drawable;
     }
 
-    // Kirmizi cerceveli uyari kutusu
     public Drawable warnBox() {
         NinePatchDrawable drawable = new NinePatchDrawable(warnPatch);
         drawable.setLeftWidth(10f);
@@ -528,7 +499,6 @@ public class Assets {
         return diamondLineTexture;
     }
 
-    // Sari cerceveli kart; renk: "orange", "navy" ya da "cream" (renkler resmin icinde)
     public Drawable yellowFrame(String color) {
         Texture texture = frameCreamTexture;
         if ("orange".equals(color)) {

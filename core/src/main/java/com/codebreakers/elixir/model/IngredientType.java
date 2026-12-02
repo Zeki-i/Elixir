@@ -23,7 +23,6 @@ public enum IngredientType {
         return firstLayer;
     }
 
-    // text for the ingredients panel, e.g. "Layers 2-5"
     public String getLayerText() {
         if (firstLayer == 5) {
             return "Layer 5";

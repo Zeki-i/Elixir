@@ -5,7 +5,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Scaling;
 
-// Sagdaki "ENERGY" paneli: buyuk mavi sayi, "/ 8" ve 8 kristal.
 public class EnergyPanel extends Table {
     private static final int MAX_ENERGY = 8;
 

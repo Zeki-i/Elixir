@@ -4,7 +4,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
 
-// Butun dialoglarin ortak taban sinifi: ortak stil ve mesaj ekleme.
 public class GameDialog extends Dialog {
     protected Assets assets;
 

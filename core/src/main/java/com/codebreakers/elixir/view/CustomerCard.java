@@ -9,9 +9,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Scaling;
 import com.codebreakers.elixir.model.Customer;
 
-// Musteri karti: koyu kahve cerceve icinde bej hap.
-//   [portre] Isim            [Sell]
-//            (iksir balonu)  30 (altin)
 public class CustomerCard extends Table {
 
     public CustomerCard(final Customer customer, boolean inStock, Assets assets, final CustomerPanel panel) {
@@ -21,14 +18,12 @@ public class CustomerCard extends Table {
         Table inner = new Table();
         inner.setBackground(assets.pillFill(Assets.CARD));
 
-        // Portre: yuvarlak cerceveli PNG olmali (resmin kendisi yuvarlak)
         Image portrait = new Image(assets.getCustomerPortrait(customer.getType()));
         portrait.setScaling(Scaling.fit);
         inner.add(portrait).size(66f).padRight(8f);
 
         Table info = new Table();
 
-        // Ust satir: isim ve Sell butonu
         info.add(new Label(customer.getName(), assets.getSkin(), "brownBig")).left().expandX();
         TextButton sellButton = new TextButton("Sell", assets.getSkin(), "sell");
         sellButton.setDisabled(!inStock);
@@ -40,7 +35,6 @@ public class CustomerCard extends Table {
         });
         info.add(sellButton).width(74f).height(36f).padBottom(2f).row();
 
-        // Alt satir: istenen iksir balonu ve odeme
         Table bubble = new Table();
         bubble.setBackground(assets.bubble());
         Image potionIcon = new Image(assets.getPotionIcon(customer.getRequestedPotion()));

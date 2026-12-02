@@ -14,8 +14,6 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
 import com.codebreakers.elixir.ElixirGame;
 
-// Iki sayfalik hikaye ekrani: acik kitap gibi iki krem sayfa.
-// Sol sayfada resim, baslik ve alt yazi; sag sayfada hikaye metni ve sayfa noktalari.
 public class LoreScreen extends BaseScreen {
     private static final int PAGE_COUNT = 2;
     private static final Color PAGE = Color.valueOf("f9e6c6");
@@ -23,7 +21,6 @@ public class LoreScreen extends BaseScreen {
     private static final Color DOT_ACTIVE = Color.valueOf("fbe18a");
     private static final Color DOT_INACTIVE = Color.valueOf("15110d");
 
-    // [#renk]...[] isaretleri: ilk kisim altin renginde, gerisi koyu
     private static final String GOLD = "[#b8923a]";
     private static final String TEXT_ONE = GOLD
             + "Story of the Elixir game is set in the mystical world named Aethelgard.[] "
@@ -52,7 +49,6 @@ public class LoreScreen extends BaseScreen {
     private void showPage() {
         root.clearChildren();
 
-        // Ust satir: ortada LORE, sagda Menu butonu
         root.add().width(170f);
         root.add(new Label("LORE", assets.getSkin(), "loreHeader")).expandX();
         TextButton menuButton = new TextButton("MENU", assets.getSkin(), "menuPillYellow");
@@ -64,7 +60,6 @@ public class LoreScreen extends BaseScreen {
         });
         root.add(menuButton).width(170f).height(58f).right().row();
 
-        // Orta satir: kitap, sag altinda Next butonu
         root.add().width(170f);
         root.add(createBook()).padTop(14f);
         Table nextColumn = new Table();
@@ -132,7 +127,6 @@ public class LoreScreen extends BaseScreen {
         return right;
     }
 
-    // Sayfa noktalari: aktif sayfa sari, digeri siyah; noktaya tiklayinca o sayfaya gecer.
     private Table createPageDots() {
         Table dots = new Table();
         for (int i = 1; i <= PAGE_COUNT; i++) {

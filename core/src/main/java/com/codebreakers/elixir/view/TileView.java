@@ -17,17 +17,15 @@ import com.codebreakers.elixir.model.IngredientFound;
 import com.codebreakers.elixir.model.Tile;
 import com.codebreakers.elixir.model.TileOutcome;
 
-// Arama grid'indeki tek bir tile. Kendi kendini cizer.
 public class TileView extends Actor {
     public static final float SIZE = 56f;
 
-    // Her layer'in kapali tile rengi ve elmas rengi (index 0..4)
     private static final Color[] LAYER_TILE = {
-        Color.valueOf("45563d"),   // Layer 1: yesil
-        Color.valueOf("463b5e"),   // Layer 2: mor
-        Color.valueOf("293948"),   // Layer 3: koyu lacivert
-        Color.valueOf("465a6b"),   // Layer 4: gri-mavi
-        Color.valueOf("5c556b")    // Layer 5: gri-lila
+        Color.valueOf("45563d"),   
+        Color.valueOf("463b5e"),   
+        Color.valueOf("293948"),   
+        Color.valueOf("465a6b"),   
+        Color.valueOf("5c556b")    
     };
     private static final Color[] LAYER_DIAMOND = {
         Color.valueOf("6e9a52"),
@@ -73,7 +71,6 @@ public class TileView extends Actor {
         tooltipAdded = false;
     }
 
-    // Ipucu kutusu: el ikonu, "Search this tile \u00b7", kristal ve "\u22121"
     private static Table createTooltipContent(Assets assets) {
         Table box = new Table();
         box.setBackground(assets.goldFrame());
@@ -97,7 +94,6 @@ public class TileView extends Actor {
         this.selectable = selectable;
         this.hasCharacter = hasCharacter;
 
-        // Tooltip sadece secilebilir tile'larda gosterilir.
         if (selectable && !tooltipAdded) {
             addListener(tooltip);
             tooltipAdded = true;
@@ -120,7 +116,6 @@ public class TileView extends Actor {
         Color oldColor = batch.getColor().cpy();
 
         if (hasCharacter) {
-            // Simyacinin tile'i: krem zemin, portre ve buldugu seyin rozeti
             drawTile(batch, REVEALED, x, y, w, h, parentAlpha);
             drawTexture(batch, assets.get("alchemist"), x + 3f, y + 3f, w - 6f, h - 6f, parentAlpha);
             Texture badge = outcomeIcon();
@@ -136,7 +131,6 @@ public class TileView extends Actor {
             Color base = LAYER_TILE[layerIndex];
             Color diamond = LAYER_DIAMOND[layerIndex];
             if (selectable) {
-                // Layer'in elmas renginde hafif isik halesi; tile biraz daha acik
                 boolean over = clickListener.isOver();
                 float glowAlpha = over ? 0.65f : 0.35f;
                 batch.setColor(diamond.r, diamond.g, diamond.b, glowAlpha * parentAlpha);
@@ -159,7 +153,6 @@ public class TileView extends Actor {
                 drawTile(batch, ATTACK, x, y, w, h, parentAlpha);
                 drawTexture(batch, assets.get("animal_attack"), x + 6f, y + 6f, w - 12f, h - 12f, parentAlpha);
             } else {
-                // Bos tile: koyu zemin uzerinde uzun tire
                 drawTile(batch, EMPTY, x, y, w, h, parentAlpha);
                 assets.bigFont.setColor(EMPTY_DASH);
                 assets.bigFont.draw(batch, "\u2013", x, y + h / 2f + 12f, w, Align.center, false);
@@ -170,7 +163,6 @@ public class TileView extends Actor {
         batch.setColor(oldColor);
     }
 
-    // Tile'da bulunan seyin ikonu (bos ya da kapaliysa null).
     private Texture outcomeIcon() {
         if (tile.isFaceDown()) {
             return null;

@@ -9,8 +9,6 @@ import com.codebreakers.elixir.model.CustomerType;
 import com.codebreakers.elixir.model.Inventory;
 import com.codebreakers.elixir.model.PotionType;
 
-// Iksir rafi: malzeme paneliyle ayni tarz. Baslik ortada, sise ikonu sagda.
-// Her satir: daire icinde iksir ikonu, isim + "Wanted by ...", sagda adet. Stokta yoksa soluk.
 public class PotionShelfPanel extends Table {
     private static final Color CIRCLE_ON = Color.valueOf("efe0b8");
     private static final Color CIRCLE_OFF = Color.valueOf("6e6473");

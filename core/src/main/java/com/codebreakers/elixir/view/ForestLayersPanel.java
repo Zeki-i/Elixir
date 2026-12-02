@@ -13,7 +13,6 @@ import com.codebreakers.elixir.model.Forest;
 import com.codebreakers.elixir.model.ForestLayer;
 import com.codebreakers.elixir.model.IngredientType;
 
-// Soldaki "Forest Layers" paneli. Her layer bir kart; tiklayinca o layer'a gecilir.
 public class ForestLayersPanel extends Table {
     private static final Color CARD = Color.valueOf("211a33");
     private static final Color ACCENT_OPEN = Color.valueOf("5a9a4a");
@@ -60,13 +59,11 @@ public class ForestLayersPanel extends Table {
         entry.setBackground(current ? assets.goldCard() : assets.panel(CARD));
         entry.left();
 
-        // Soldaki renkli serit
         entry.add(new Image(assets.solid(accent))).width(6f).growY().padLeft(4f).padTop(10f).padBottom(10f);
 
         Table content = new Table();
         content.left();
 
-        // Ust satir: numara dairesi + layer adi
         Table header = new Table();
         Label number = new Label(String.valueOf(layer.getNumber()), assets.getSkin(), "creamBold");
         number.setAlignment(Align.center);
@@ -79,7 +76,6 @@ public class ForestLayersPanel extends Table {
         header.add(name).width(170f).left();
         content.add(header).left().row();
 
-        // Alt satir: acik layer'da malzeme ikonlari, kilitlide kilit + ucret
         Table bottom = new Table();
         bottom.left();
         if (unlocked) {

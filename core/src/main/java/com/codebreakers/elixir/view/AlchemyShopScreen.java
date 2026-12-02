@@ -14,9 +14,6 @@ import com.codebreakers.elixir.model.Customer;
 import com.codebreakers.elixir.model.GameSession;
 import com.codebreakers.elixir.model.PotionType;
 
-// Dukkan ekrani: ust bar, musteri alani (bej) ve koyu kahve is alani.
-// Is alani: [Malzemeler + Go to forest] [Kazan] [Iksir rafi + End day]
-// Not: Layer acma artik sadece orman ekranindaki layer listesinden yapiliyor.
 public class AlchemyShopScreen extends BaseScreen {
     private static final float GAP = 14f;
 
@@ -59,7 +56,6 @@ public class AlchemyShopScreen extends BaseScreen {
         });
         root.add(topBar).growX().height(56f).row();
 
-        // Musteri alani: bej serit, koyu kahve baslik
         Table customerArea = new Table();
         customerArea.setBackground(assets.solid(Assets.BEIGE));
         customerArea.pad(6f, 8f, 8f, 8f);
@@ -68,7 +64,6 @@ public class AlchemyShopScreen extends BaseScreen {
         customerArea.add(customerPanel);
         root.add(customerArea).growX().row();
 
-        // Is alani: koyu kahve zemin uzerinde uc lacivert panel
         Table workArea = new Table();
         workArea.setBackground(assets.solid(Assets.BROWN));
         workArea.pad(6f, 8f, 6f, 8f);
@@ -96,7 +91,6 @@ public class AlchemyShopScreen extends BaseScreen {
 
     private TextButton createForestButton() {
         forestButton = new TextButton("Go to forest", assets.getSkin(), "forest");
-        // Yazinin soluna agac ikonu: butonun icerigini ikon + yazi olarak yeniden diz
         forestIcon = new Image(assets.get("trees"));
         forestIcon.setScaling(Scaling.fit);
         forestButton.clearChildren();
@@ -135,7 +129,6 @@ public class AlchemyShopScreen extends BaseScreen {
         cauldronPanel.refresh();
         potionShelfPanel.refresh();
 
-        // Bugunku tur kullanildiysa (ya da oyun bittiyse) buton ve ikonu kararir
         boolean canGo = session.canGoToForest();
         forestButton.setDisabled(!canGo);
         if (canGo) {

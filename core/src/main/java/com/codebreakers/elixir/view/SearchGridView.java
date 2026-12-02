@@ -29,7 +29,6 @@ public class SearchGridView extends Table {
         int charRow = layer.getCharacterRow();
         int charCol = layer.getCharacterCol();
 
-        // Tur bittiyse ya da enerji kalmadiysa hicbir tile secilemez.
         List<Tile> selectable = null;
         if (trip != null && trip.isActive() && trip.getEnergy() > 0) {
             selectable = grid.getSelectableTiles(charRow, charCol);

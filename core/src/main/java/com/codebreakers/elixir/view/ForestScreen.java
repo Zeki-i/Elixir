@@ -20,7 +20,6 @@ import com.codebreakers.elixir.model.TileOutcome;
 import java.util.EnumMap;
 import java.util.Map;
 
-// Orman ekrani: solda layer listesi, ortada arama grid'i, sagda enerji ve bulgular.
 public class ForestScreen extends BaseScreen {
     private GameSession session;
     private ForestController controller;
@@ -44,7 +43,6 @@ public class ForestScreen extends BaseScreen {
     @Override
     public void show() {
         super.show();
-        // Aktif bir tur yoksa ormanda kalinamaz.
         if (session.getCurrentTrip() == null) {
             game.showShop();
         }
@@ -62,15 +60,12 @@ public class ForestScreen extends BaseScreen {
         root.top().pad(10f);
         stage.addActor(root);
 
-        // Ormanda Save butonu yok (onSave = null).
         topBar = new TopBar(game, stage, null);
         root.add(topBar).growX().height(56f).colspan(3).row();
 
-        // Sol: Forest Layers
         layersPanel = new ForestLayersPanel(assets, session.getForest(), this);
         root.add(layersPanel).width(290f).top().padTop(10f);
 
-        // Orta: altin cerceveli arama grid'i, altinda kisa mesaj, saginda Aether Tower
         Table middle = new Table();
         middle.top();
 
@@ -87,7 +82,6 @@ public class ForestScreen extends BaseScreen {
         gridColumn.add(messageLabel).width(340f).height(22f).padTop(4f);
         middle.add(gridColumn).top();
 
-        // Aether Tower: sadece 5. layer'dayken gorunur.
         towerTable = new Table();
         Image tower = new Image(assets.get("tower"));
         tower.setScaling(Scaling.fit);
@@ -104,7 +98,6 @@ public class ForestScreen extends BaseScreen {
 
         root.add(middle).expandX().top().padTop(10f);
 
-        // Sag: enerji, bulgular ve Return to Shop
         Table right = new Table();
         right.top();
         energyPanel = new EnergyPanel(assets);
@@ -143,7 +136,6 @@ public class ForestScreen extends BaseScreen {
     }
 
     public void onTileClicked(int row, int col) {
-        // Hayvan saldirisi bulgulari siler; pencerede "LOST" listesini gostermek icin once kopyala.
         Map<IngredientType, Integer> before = new EnumMap<>(IngredientType.class);
         ExplorationTrip current = session.getCurrentTrip();
         if (current != null) {
@@ -157,7 +149,6 @@ public class ForestScreen extends BaseScreen {
         showMessage(outcome.getDescription());
         refresh();
 
-        // Tur saldiri ya da enerji bitmesiyle sona erdiyse bilgi ver.
         ExplorationTrip trip = session.getCurrentTrip();
         if (trip != null && !trip.isActive()) {
             new TripEndDialog(game, trip.getEndReason(), before, trip.getFindings()).show(stage);

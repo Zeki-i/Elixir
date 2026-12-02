@@ -5,7 +5,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.Align;
 
-// Tutorial penceresi: krem zemin, solda serif "TUTORIAL" basligi, ortali metin, Return butonu.
 public class TutorialDialog extends GameDialog {
     private static final Color BACKGROUND = Color.valueOf("f9e6c6");
     private static final String TEXT =
@@ -17,7 +16,6 @@ public class TutorialDialog extends GameDialog {
             + "unlock various levels within the forest and progress in the story; they must reach "
             + "the fifth level and obtain the Philosopher's Stone to successfully complete the game.";
 
-    // Return'e basilinca calisir (pause menusunden acildiysa menuyu geri acar). null olabilir.
     private Runnable onReturn;
 
     public TutorialDialog(Assets assets, Runnable onReturn) {

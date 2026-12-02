@@ -11,7 +11,6 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
 import com.codebreakers.elixir.ElixirGame;
 
-// Oyun sonu ekrani: resim, buyuk baslik, turuncu firca cizgisi, metin ve ana menu butonu.
 public class EndGameScreen extends BaseScreen {
     private static final Color MOON = Color.valueOf("c8ccd8");
 
@@ -33,7 +32,6 @@ public class EndGameScreen extends BaseScreen {
             text = "Your wife is saved!\nCongratulations";
             textStyle = "antonLarge";
             brushWidth = 400f;
-            // stone.png zaten bej halkali krem daire icinde kristal
             Image stone = new Image(assets.get("stone"));
             stone.setScaling(Scaling.fit);
             art.add(stone).size(176f);
@@ -42,7 +40,6 @@ public class EndGameScreen extends BaseScreen {
             text = "Thirty days have passed. Without the Philosopher's Stone, your wife could not be saved.";
             textStyle = "antonText";
             brushWidth = 320f;
-            // Kum saati ve sag ustunde kucuk ay
             Image hourglass = new Image(assets.get("gameover"));
             hourglass.setScaling(Scaling.fit);
             art.add(hourglass).size(130f, 170f);

@@ -18,15 +18,11 @@ import com.codebreakers.elixir.model.TripEndReason;
 
 import java.util.Map;
 
-// Tur sonu penceresi: ustte sari cerceveli baslik karti, altta krem kart
-// (aciklama, kaybedilen ya da envantere eklenen malzemeler, Return butonu).
 public class TripEndDialog extends GameDialog {
     private static final float WIDTH = 600f;
 
     private ElixirGame game;
 
-    // lostFindings: aramadan onceki bulgular (saldirida kaybedilenler)
-    // currentFindings: turun su anki bulgulari (enerji bitince envantere eklenenler)
     public TripEndDialog(ElixirGame game, TripEndReason reason,
                          Map<IngredientType, Integer> lostFindings,
                          Map<IngredientType, Integer> currentFindings) {
@@ -35,20 +31,17 @@ public class TripEndDialog extends GameDialog {
 
         boolean attack = reason == TripEndReason.ANIMAL_ATTACK;
 
-        // Pencerenin kendi zemini yok; iki kart ust uste duruyor.
         setBackground((Drawable) null);
         getTitleTable().clear();
         pad(0f);
         Table content = getContentTable();
         content.defaults().pad(0f);
 
-        // Baslik karti
         Table header = new Table();
         header.setBackground(assets.yellowFrame(attack ? "orange" : "navy"));
         header.add(new Label(attack ? "ANIMAL ATTACK!" : "OUT OF ENERGY!", assets.getSkin(), "tripTitle"));
         content.add(header).width(WIDTH).height(110f).row();
 
-        // Govde karti
         Table body = new Table();
         body.setBackground(assets.yellowFrame("cream"));
         body.pad(18f, 24f, 18f, 20f);
@@ -65,7 +58,6 @@ public class TripEndDialog extends GameDialog {
                 attack ? "lostLabel" : "addedLabel");
         body.add(section).left().colspan(2).padTop(14f).row();
 
-        // Alt satir: solda malzemeler, sagda Return butonu
         body.add(createItems(attack ? lostFindings : currentFindings)).left().bottom().expandX().padTop(6f);
         body.add(createReturnButton()).width(250f).height(62f).bottom().right();
 
@@ -85,7 +77,6 @@ public class TripEndDialog extends GameDialog {
             if (amount == null || amount <= 0) {
                 continue;
             }
-            // Return butonuna yer kalsin diye 4 malzemeden sonra alt satira gec
             if (count > 0 && count % 4 == 0) {
                 items.row();
             }

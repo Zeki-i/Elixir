@@ -8,9 +8,6 @@ import com.badlogic.gdx.utils.Scaling;
 import com.codebreakers.elixir.model.IngredientType;
 import com.codebreakers.elixir.model.Inventory;
 
-// Malzeme paneli: lacivert zemin, sirt cantasi ikonlu baslik.
-// Her satir: daire icinde ikon, isim + bulundugu layer'lar, sagda adet.
-// Sahip olunmayan malzemeler gri daire ve soluk yaziyla gosterilir.
 public class IngredientsPanel extends Table {
     private static final Color CIRCLE_ON = Color.valueOf("efe0b8");
     private static final Color CIRCLE_OFF = Color.valueOf("6e6473");
@@ -67,7 +64,6 @@ public class IngredientsPanel extends Table {
         }
     }
 
-    // "All layers", "Layers 3-5" ya da "Layer 5 only"
     private static String layerText(IngredientType type) {
         int first = type.getFirstLayer();
         if (first == 1) {

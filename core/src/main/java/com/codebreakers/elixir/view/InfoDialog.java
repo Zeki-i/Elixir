@@ -5,7 +5,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.Align;
 
-// Bilgi penceresi (Not Enough Gold, Saved, Locked...): Unlock Layer penceresiyle ayni krem stil.
 public class InfoDialog extends GameDialog {
     private static final Color BACKGROUND = Color.valueOf("f9e6c6");
 

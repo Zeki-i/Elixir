@@ -16,7 +16,6 @@ import com.codebreakers.elixir.view.LoreScreen;
 import com.codebreakers.elixir.view.MainMenuScreen;
 import com.codebreakers.elixir.view.MusicPlayer;
 
-// Oyunun ana sinifi: ortak nesneleri tutar ve ekranlar arasi gecisi yonetir.
 public class ElixirGame extends Game {
     private Assets assets;
     private SaveManager saveManager;
@@ -41,7 +40,6 @@ public class ElixirGame extends Game {
         setScreen(new MainMenuScreen(this));
     }
 
-    // Ekran degisimi bir sonraki kareye ertelenir; eski ekran ondan sonra kapatilir.
     private void changeScreen(final Screen newScreen) {
         Gdx.app.postRunnable(new Runnable() {
             @Override

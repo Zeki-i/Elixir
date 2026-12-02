@@ -7,7 +7,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.codebreakers.elixir.ElixirGame;
 import com.codebreakers.elixir.model.ForestLayer;
 
-// Layer kilidi acma penceresi: pause menusuyle ayni krem zemin ve sari hap butonlar.
 public class UnlockLayerDialog extends GameDialog {
     private static final Color BACKGROUND = Color.valueOf("f9e6c6");
 

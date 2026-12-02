@@ -9,7 +9,6 @@ import com.codebreakers.elixir.model.IngredientType;
 
 import java.util.Map;
 
-// Sagdaki "TODAY'S FINDINGS" paneli: bu turda bulunan malzemeler ve uyari.
 public class FindingsPanel extends Table {
     private static final Color ICON_CIRCLE = Color.valueOf("efe0b8");
 
@@ -28,7 +27,6 @@ public class FindingsPanel extends Table {
         list.top().left();
         add(list).growX().height(200f).padTop(10f).row();
 
-        // Hayvan saldirisi uyarisi
         Table warning = new Table();
         warning.setBackground(assets.warnBox());
         Image paw = new Image(assets.get("paw"));

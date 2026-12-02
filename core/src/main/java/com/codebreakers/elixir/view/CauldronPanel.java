@@ -15,9 +15,6 @@ import com.codebreakers.elixir.model.Inventory;
 import com.codebreakers.elixir.model.PotionType;
 import com.codebreakers.elixir.model.Recipe;
 
-// Kazan paneli: her iksir icin bir satir, satirlar arasinda ince cizgi.
-//   (ikon) Isim / "Dwarf . 30 gold"   [malzeme x1] [malzeme x2] ...   [Brew]
-// Yetmeyen malzemenin chip'i kirmizi; tarif tamam degilse Brew kapali (gri).
 public class CauldronPanel extends Table {
     private static final Color CIRCLE = Color.valueOf("efe0b8");
     private static final Color CHIP = Color.valueOf("4a4270");
@@ -43,7 +40,6 @@ public class CauldronPanel extends Table {
     public void refresh() {
         clearChildren();
 
-        // Baslik ortada, kazan ikonu sagda (soldaki bos hucre basligi ortalar)
         Table header = new Table();
         header.add().width(40f);
         header.add(new Label("Cauldron", assets.getSkin(), "cream")).expandX();
@@ -73,7 +69,6 @@ public class CauldronPanel extends Table {
                     assets.getSkin(), "creamSmall")).left();
             row.add(names).width(140f).left();
 
-            // Her malzeme icin bir chip; yetmiyorsa kirmizi
             Table chips = new Table();
             for (IngredientType type : recipe.getRequirements().keySet()) {
                 int need = recipe.getRequirements().get(type);

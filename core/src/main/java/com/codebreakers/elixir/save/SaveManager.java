@@ -16,7 +16,6 @@ import com.codebreakers.elixir.model.PotionType;
 import java.util.ArrayList;
 import java.util.List;
 
-// Tek kayit yuvasi: her kayit ayni JSON dosyasinin ustune yazilir.
 public class SaveManager {
     public static final String SAVE_FILE = "elixir_save.json";
 
@@ -27,7 +26,6 @@ public class SaveManager {
         json.setOutputType(JsonWriter.OutputType.json);
         json.setUsePrototypes(false);
         json.setIgnoreUnknownFields(true);
-        // Map ve listelerin icindeki degerlerin tipini Json'a bildir.
         json.setElementType(SaveData.class, "ingredientCounts", Integer.class);
         json.setElementType(SaveData.class, "potionCounts", Integer.class);
         json.setElementType(SaveData.class, "customerTypes", String.class);
@@ -125,14 +123,12 @@ public class SaveManager {
         forest.restoreLayers(data.unlockedLayerCount, data.characterRows, data.characterCols);
         forest.switchToLayer(data.currentLayerIndex);
 
-        // Musteriler kaydedilen tiplerinden yeniden olusturulur; bilinmeyen tip atlanir.
         List<Customer> customers = new ArrayList<>();
         if (data.customerTypes != null) {
             for (String typeName : data.customerTypes) {
                 try {
                     customers.add(CustomerGenerator.createCustomer(CustomerType.valueOf(typeName)));
                 } catch (IllegalArgumentException e) {
-                    // bilinmeyen musteri tipi: atla
                 }
             }
         }

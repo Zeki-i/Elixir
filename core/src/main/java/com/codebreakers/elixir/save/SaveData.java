@@ -3,8 +3,6 @@ package com.codebreakers.elixir.save;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-// Kayit dosyasina yazilan veri. Sadece veri tutar, oyun mantigi yok.
-// EnumMap yerine String anahtarli HashMap kullanilir, cunku libGDX Json EnumMap'i okuyamiyor.
 public class SaveData {
     public int day;
     public boolean tripTakenToday;

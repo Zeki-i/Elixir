@@ -26,7 +26,6 @@ public class SearchGrid {
         return row >= 0 && row < ROWS && col >= 0 && col < COLS;
     }
 
-    // diagonal tiles count as adjacent, a tile is not adjacent to itself
     public boolean isAdjacent(int r1, int c1, int r2, int c2) {
         if (r1 == r2 && c1 == c2) {
             return false;
@@ -66,14 +65,12 @@ public class SearchGrid {
         if (!tile.isFaceDown()) {
             return false;
         }
-        // the character's own tile is never searched
         if (tile.getRow() == row && tile.getCol() == col) {
             return false;
         }
         if (hasFaceDownNeighbor(row, col)) {
             return isAdjacent(row, col, tile.getRow(), tile.getCol());
         }
-        // no face-down neighbor left, so any face-down tile is allowed
         return true;
     }
 

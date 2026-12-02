@@ -9,9 +9,7 @@ import com.badlogic.gdx.utils.Scaling;
 import com.codebreakers.elixir.ElixirGame;
 import com.codebreakers.elixir.controller.MenuController;
 
-// Ana menu: tam ekran gece manzarasi, sol ustte ELIXIR basligi, altinda hap seklinde butonlar.
 public class MainMenuScreen extends BaseScreen {
-    // Butonlarin ekranin solundan uzakligi ve baslik ile butonlarin boyutlari
     private static final float LEFT = 185f;
     private static final float BIG_WIDTH = 300f;
     private static final float BIG_HEIGHT = 68f;
@@ -28,7 +26,6 @@ public class MainMenuScreen extends BaseScreen {
     }
 
     private void buildLayout() {
-        // Arka plan: baslik ve butonlar olmadan disa aktarilmis manzara resmi
         Image background = new Image(assets.get("menu_bg"));
         background.setScaling(Scaling.fill);
         background.setFillParent(true);
@@ -39,7 +36,6 @@ public class MainMenuScreen extends BaseScreen {
         root.top().left().padLeft(LEFT).padTop(90f);
         stage.addActor(root);
 
-        // Baslik: seffaf arka planli PNG
         Image title = new Image(assets.get("menu_title"));
         title.setScaling(Scaling.fit);
         root.add(title).width(610f).height(130f).left().padLeft(45f).padBottom(30f).row();
@@ -92,7 +88,6 @@ public class MainMenuScreen extends BaseScreen {
         });
         root.add(quit).width(WIDTH).height(HEIGHT).left().row();
 
-        // Sag alt kosede muzik ac/kapa butonu (tasarimda yok, istenirse silinebilir)
         Table corner = new Table();
         corner.setFillParent(true);
         corner.bottom().right().pad(16f);

@@ -9,7 +9,6 @@ import com.codebreakers.elixir.model.GameSession;
 
 import java.util.List;
 
-// 8 musteri yuvasi, 4'erli iki satir. Bos yuvalar "Empty Slot" olarak gosterilir.
 public class CustomerPanel extends Table {
     private static final float CARD_WIDTH = 292f;
     private static final float CARD_HEIGHT = 96f;
